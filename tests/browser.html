@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Browser checks · Design Token Extractor</title>
+<style>body{font:16px/1.6 system-ui;margin:5vw}iframe{display:block;width:95%;height:165px;border:1px solid #bbb;color-scheme:light}iframe+iframe{color-scheme:dark}pre{white-space:pre-wrap}</style>
+<h1>Browser checks</h1><p>Light and dark fixture · 浅色与深色测试</p><pre id="result">Running…</pre>
+<script>
+const result=document.querySelector('pre')
+async function test(theme){
+ const frame=document.createElement('iframe')
+ frame.style.colorScheme=theme
+ const ready=new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=reject})
+ frame.src='fixture.html'
+ document.body.append(frame)
+ await ready
+ const w=frame.contentWindow
+ const data=w.inspect({selector:'#card',props:['box-shadow','filter','padding']})
+ const target=data.nodes[0]
+ const checks={
+  theme:w.matchMedia('(prefers-color-scheme: dark)').matches===(theme==='dark'),
+  alpha:target.computed['box-shadow'].includes(theme==='dark'?'0.6)':'0.2)'),
+  inset:target.computed['box-shadow'].includes('inset'),
+  filter:target.computed.filter.includes('drop-shadow('),
+  alias:target.vars['--card-shadow']===target.vars['--shadow-md'],
+  family:!!target.vars['--shadow-lg'],
+  parent:data.nodes.some(n=>n.id==='parent1'&&n.computed.opacity==='0.9'),
+  pseudo:data.nodes.some(n=>n.id==='target::before'&&n.computed['box-shadow']!=='none'),
+  fallback:data.rules.some(r=>r.k==='--card-shadow'&&r.value.includes('--missing')),
+  scopes:data.rules.filter(r=>r.k==='--ink').length===2
+ }
+ const failures=Object.keys(checks).filter(k=>!checks[k])
+ return theme+' · '+(failures.length?'FAIL '+failures.join(', '):'PASS '+Object.keys(checks).length+' checks')
+}
+Promise.all(['light','dark'].map(test)).then(rows=>result.textContent=rows.join('\n')).catch(e=>result.textContent='Unable to run. Serve the folder over localhost. '+e.message)
+</script></html>
