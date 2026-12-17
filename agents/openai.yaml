@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计参数与 Token 溯源"
+  short_description: "从授权网页提取计算样式、变量引用与同系列阴影，生成设计研究对照表"
+  default_prompt: "使用 $design-token-extractor 分析当前页面指定元素，核对真实样式和 Token 来源，输出中文设计参数表。"
