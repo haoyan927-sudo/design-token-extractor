@@ -1,0 +1,100 @@
+[
+  {
+    "label": "GitHub · Code · Light · 2026-12-17",
+    "page": "https://github.com/humbleteam/extract-design-tokens",
+    "selector": "button.prc-Button-ButtonBase-9n-Xk[data-variant=primary]",
+    "scope": "Selected excerpts only. Confirm the visible Code button before sampling again. Class names may change.",
+    "blocked": [
+      "仅保留本次浅色样式的相关声明。未采集完整主题或其他按钮。"
+    ],
+    "nodes": [
+      {
+        "id": "target",
+        "tag": "BUTTON",
+        "computed": {
+          "box-shadow": "rgba(31, 35, 40, 0.04) 0px 1px 1px 0px, rgba(31, 35, 40, 0.03) 0px 1px 2px 0px",
+          "background-color": "rgb(31, 136, 61)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px 12px",
+          "border-radius": "6px",
+          "font-size": "14px",
+          "font-weight": "500"
+        },
+        "vars": {
+          "--shadow-resting-xsmall": "0 1px 1px 0 #1f23280d",
+          "--shadow-resting-small": "0 1px 1px 0 #1f23280a, 0 1px 2px 0 #1f232808",
+          "--shadow-resting-medium": "0 1px 1px 0 #25292e1a, 0 3px 6px 0 #25292e1f",
+          "--button-primary-bgColor-rest": "#1f883d"
+        },
+        "verified": {
+          "box-shadow": [
+            {
+              "token": "--shadow-resting-small",
+              "raw": "0 1px 1px 0 #1f23280a",
+              "chain": [
+                "--shadow-resting-small"
+              ],
+              "source": "GitHub CSSOM · light excerpt",
+              "fallbackUsed": false
+            },
+            {
+              "token": "--shadow-resting-small",
+              "raw": "0 1px 2px 0 #1f232808",
+              "chain": [
+                "--shadow-resting-small"
+              ],
+              "source": "GitHub CSSOM · light excerpt",
+              "fallbackUsed": false
+            }
+          ]
+        }
+      }
+    ],
+    "rules": [
+      {
+        "selector": "[data-color-mode=\"light\"][data-light-theme=\"light\"], [data-color-mode=\"auto\"][data-light-theme=\"light\"]",
+        "source": "GitHub CSSOM · light excerpt",
+        "conditions": [],
+        "match": [],
+        "k": "--shadow-resting-xsmall",
+        "value": "0 1px 1px 0 #1f23280d"
+      },
+      {
+        "selector": "[data-color-mode=\"light\"][data-light-theme=\"light\"], [data-color-mode=\"auto\"][data-light-theme=\"light\"]",
+        "source": "GitHub CSSOM · light excerpt",
+        "conditions": [],
+        "match": [],
+        "k": "--shadow-resting-small",
+        "value": "0 1px 1px 0 #1f23280a, 0 1px 2px 0 #1f232808"
+      },
+      {
+        "selector": "[data-color-mode=\"light\"][data-light-theme=\"light\"], [data-color-mode=\"auto\"][data-light-theme=\"light\"]",
+        "source": "GitHub CSSOM · light excerpt",
+        "conditions": [],
+        "match": [],
+        "k": "--shadow-resting-medium",
+        "value": "0 1px 1px 0 #25292e1a, 0 3px 6px 0 #25292e1f"
+      },
+      {
+        "selector": ".prc-Button-ButtonBase-9n-Xk:where([data-variant=\"primary\"])",
+        "source": "GitHub CSSOM · primary button",
+        "conditions": [],
+        "match": [
+          "target"
+        ],
+        "k": "box-shadow",
+        "value": "var(--shadow-resting-small,0 1px 1px 0 #1f23280a,0 1px 2px 0 #1f232808)"
+      },
+      {
+        "selector": ".prc-Button-ButtonBase-9n-Xk:where([data-variant=\"primary\"])",
+        "source": "GitHub CSSOM · primary button",
+        "conditions": [],
+        "match": [
+          "target"
+        ],
+        "k": "background-color",
+        "value": "var(--button-primary-bgColor-rest,#1f883d)"
+      }
+    ]
+  }
+]
